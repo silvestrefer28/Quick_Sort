@@ -34,3 +34,33 @@ public class quick_sort {
 
         return i + 1;
     }
+    public static void main(String[] args) {
+
+        ArrayList<Integer> lista = new ArrayList<>();
+
+        // Leer numeros.txt
+        try {
+            File archivo = new File("numeros.txt");
+            Scanner lector = new Scanner(archivo);
+
+            while (lector.hasNextInt()) {
+                lista.add(lector.nextInt());
+            }
+
+            lector.close();
+
+        } catch (Exception e) {
+            System.out.println("No se pudo leer el archivo numeros.txt");
+            return;
+        }
+
+        if (lista.size() == 0) {
+            System.out.println("No hay números en el archivo.");
+            return;
+        }
+
+        // Convertir ArrayList a arreglo
+        int[] arr = new int[lista.size()];
+        for (int i = 0; i < lista.size(); i++) {
+            arr[i] = lista.get(i);
+        }
