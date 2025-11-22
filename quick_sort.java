@@ -14,7 +14,7 @@ public class quick_sort {
         }
     }
 
-    // Partición
+    // Método partition
     public static int partition(int[] arr, int low, int high) {
         int pivot = arr[high];
         int i = low - 1;
@@ -22,45 +22,15 @@ public class quick_sort {
         for (int j = low; j < high; j++) {
             if (arr[j] <= pivot) {
                 i++;
-                int tmp = arr[i];
+                int temp = arr[i];
                 arr[i] = arr[j];
-                arr[j] = tmp;
+                arr[j] = temp;
             }
         }
 
-        int tmp = arr[i + 1];
+        int temp = arr[i + 1];
         arr[i + 1] = arr[high];
-        arr[high] = tmp;
+        arr[high] = temp;
 
         return i + 1;
     }
-    public static void main(String[] args) {
-
-        ArrayList<Integer> lista = new ArrayList<>();
-
-        // Leer numeros.txt
-        try {
-            File archivo = new File("numeros.txt");
-            Scanner lector = new Scanner(archivo);
-
-            while (lector.hasNextInt()) {
-                lista.add(lector.nextInt());
-            }
-
-            lector.close();
-
-        } catch (Exception e) {
-            System.out.println("No se pudo leer el archivo numeros.txt");
-            return;
-        }
-
-        if (lista.size() == 0) {
-            System.out.println("No hay números en el archivo.");
-            return;
-        }
-
-        // Convertir ArrayList a arreglo
-        int[] arr = new int[lista.size()];
-        for (int i = 0; i < lista.size(); i++) {
-            arr[i] = lista.get(i);
-        }
