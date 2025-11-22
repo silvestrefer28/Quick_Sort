@@ -33,4 +33,21 @@ public class quick_sort {
         arr[high] = temp;
 
         return i + 1;
+            public static void main(String[] args) {
+        try {
+            // Leer números desde entrada.txt
+            Scanner sc = new Scanner(new File("entrada.txt"));
+            ArrayList<Integer> lista = new ArrayList<>();
+
+            while (sc.hasNextInt()) {
+                lista.add(sc.nextInt());
+            }
+            sc.close();
+
+            // Pasar ArrayList a arreglo
+            int[] numeros = new int[lista.size()];
+            for (int i = 0; i < lista.size(); i++) {
+                numeros[i] = lista.get(i);
+            }
+
     }
